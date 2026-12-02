@@ -1,0 +1,29 @@
+@{
+    ViewBag.Title = "Evenimente";
+}
+
+<h2 class="text-center">Afișare evenimente</h2>
+<br />
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert @ViewBag.Alert p-3 rounded-3 text-center mb-5">
+        @ViewBag.Message
+    </div>
+}
+
+
+
+@foreach (EventHub.Models.Event ev in ViewBag.Events)
+{
+    <div class="card">
+
+        <partial name="_EventInfo" model="ev" />
+  
+        <a class="btn btn-success" asp-controller="Events" asp-action="Show" asp-route-id="@ev.Id">Afișare eveniment</a>
+
+    </div>
+
+    <br />
+    <br />
+}

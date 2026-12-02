@@ -1,0 +1,34 @@
+@model EventHub.Models.Event
+
+
+<div class="card-body">
+
+    <h3 class="card-title alert-success py-3 px-3 rounded-2">@Model.Title</h3>
+
+    @* imaginea sau videoclipul evenimentului (evenimentele fără fișier au Image = "") *@
+    @if (Model.Image.EndsWith(".mp4") || Model.Image.EndsWith(".mov"))
+    {
+        <video width="550" height="300" controls>
+            <source src="@Model.Image" type="@(Model.Image.EndsWith(".mov") ? "video/quicktime" : "video/mp4")">
+            Browserul nu poate reda acest videoclip.
+        </video>
+    }
+    else if (Model.Image != "")
+    {
+        <img src="@Model.Image" alt="Imaginea evenimentului" style="width: 100%; height: 450px; object-fit: cover" />
+    }
+
+    <div class="card-text">@Model.Description</div>
+
+    <div class="d-flex justify-content-between flex-row mt-5">
+
+        <div><i class="bi bi-globe"></i> @Model.Category?.CategoryName</div>
+
+        <div><i class="bi bi-geo-alt"></i> @Model.Location</div>
+
+        <span class="alert-success px-1 align-content-center">@Model.Date</span>
+        <div><i class="bi bi-person"></i> @(Model.User?.UserName ?? "organizator necunoscut")</div>
+
+    </div>
+
+</div>
