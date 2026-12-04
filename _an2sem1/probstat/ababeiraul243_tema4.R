@@ -54,34 +54,34 @@ c(teoretic = teoretic, simulat = simulat)
 
 # 7
 colectioneaza <- function(n, k = n) {
-  colectate <- rep(FALSE, n)
-  nr_distincte <- 0
-  pachete <- 0
-  while (nr_distincte < k) {
-    pachete <- pachete + 1
-    cartonas <- sample.int(n, 1)
-    if (!colectate[cartonas]) {
-      colectate[cartonas] <- TRUE
-      nr_distincte <- nr_distincte + 1
-    }
+  avem <- logical(n)
+  t <- 0
+  while (sum(avem) < k) {
+    cupon <- sample(n, 1)
+    avem[cupon] <- TRUE
+    t <- t + 1
   }
-  pachete
+  t
 }
 
-set.seed(2026)
-B <- 1e5
+colectioneaza2 <- function(n, k = n) {
+  sum(rgeom(k, (n:(n - k + 1)) / n) + 1)
+}
 
-teoretic_1 <- 6 * sum(1 / (6:4))
-simulat_1 <- mean(replicate(B, colectioneaza(6, 3)))
-c(teoretic = teoretic_1, simulat = simulat_1)
-# teoretic  simulat 
-# 3.700000 3.700510 
+medie_Tk <- function(n, k) n * sum(1 / (n:(n - k + 1)))
 
-teoretic_2 <- 50 * sum(1 / (50:26))
-simulat_2 <- mean(replicate(B, colectioneaza(50, 25)))
-c(teoretic = teoretic_2, simulat = simulat_2)
-# teoretic  simulat 
-# 34.16236 34.16048
+set.seed(409)
+B <- 1e4
+
+T_6_3 <- replicate(B, colectioneaza(6, 3))
+c(simulat = mean(T_6_3), teoretic = medie_Tk(6, 3))
+#  simulat teoretic 
+#   3.7024   3.7000 
+
+T_50_25 <- replicate(B, colectioneaza(50, 25))
+c(simulat = mean(T_50_25), teoretic = medie_Tk(50, 25))
+#  simulat teoretic 
+# 34.15830 34.16236
 
 
 # 8
