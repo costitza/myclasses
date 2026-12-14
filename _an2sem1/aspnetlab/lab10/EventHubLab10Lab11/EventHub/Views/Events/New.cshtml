@@ -1,0 +1,126 @@
+@* formularul de adăugare, cu validări (VEZI Curs 8 – Preluarea validărilor în View) *@
+@model EventHub.Models.Event
+
+@{
+    ViewBag.Title = "Adăugare eveniment";
+}
+
+<h2 class="text-center mt-5">Adăugare eveniment</h2>
+
+<br />
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-6 offset-3">
+
+            @* formularul scris cu Tag Helpers trimite POST către /Events/New
+               și primește automat câmpul ascuns __RequestVerificationToken *@
+            <form method="post" asp-controller="Events" asp-action="New">
+
+                @* sumarul tuturor erorilor de validare
+                   (All – erorile câmpurilor și erorile generale; VEZI Curs 8 – Atributul asp-validation-summary) *@
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label asp-for="Title" class="form-label">Titlul evenimentului</label>
+                    <br />
+                    <input asp-for="Title" class="form-control" />
+
+                    @* mesajul de validare pentru proprietatea Title *@
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">Descrierea evenimentului</label>
+                    <br />
+                    @* EXERCIȚIUL 4: clasa summernote transformă textarea în editorul Summernote (wwwroot/js/Summernote.js) *@
+                    <textarea asp-for="Description" class="form-control summernote"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Date" class="form-label">Data și ora</label>
+                    <br />
+                    @* pentru DateTime?, câmpul pornește gol *@
+                    <input asp-for="Date" class="form-control" />
+                    <span asp-validation-for="Date" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Location" class="form-label">Locația</label>
+                    <br />
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CategoryId" class="form-label">Selectați categoria</label>
+                    <br />
+                    <select asp-for="CategoryId" asp-items="Model.Categ" class="form-select">
+                        <option value="">Selectați categoria</option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    <br />
+                </div>
+
+                <button class="btn btn-success" type="submit">Adaugă evenimentul</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+@* FORMULARUL FOLOSIND HTML HELPERS
+   Acesta este adăugat doar ca exemplu, pentru a ilustra ambele metode de implementare.
+   Formularul are action scris manual, deci tokenul antiforgery se adaugă explicit,
+   cu @Html.AntiForgeryToken() (altfel, filtrul global din Program.cs răspunde cu 400 Bad Request)
+
+<form method="post" action="/Events/New">
+
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+    @Html.Label("Title", "Titlul evenimentului")
+    <br />
+    @Html.TextBox("Title", null, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    <br /><br />
+
+    @Html.Label("Description", "Descrierea evenimentului")
+    <br />
+    @Html.TextArea("Description", null, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+    <br /><br />
+
+    @Html.Label("Date", "Data și ora")
+    <br />
+    @Html.TextBox("Date", null, new { @class = "form-control", type = "datetime-local" })
+    @Html.ValidationMessageFor(m => m.Date, "", new { @class = "text-danger" })
+    <br /><br />
+
+    @Html.Label("Location", "Locația")
+    <br />
+    @Html.TextBox("Location", null, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Location, "", new { @class = "text-danger" })
+    <br /><br />
+
+    <label>Selectați categoria</label>
+    @Html.DropDownListFor(m => m.CategoryId,
+            new SelectList(Model.Categ, "Value", "Text"),
+            "Selectați categoria", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.CategoryId, "", new { @class = "text-danger" })
+
+    <br />
+
+    <button class="btn btn-success" type="submit">Adaugă evenimentul</button>
+
+</form>
+*@

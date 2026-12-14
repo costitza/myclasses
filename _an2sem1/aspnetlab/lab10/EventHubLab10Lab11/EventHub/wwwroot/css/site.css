@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Permanent+Marker&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* stilizarea barei de navigare din _Layout.cshtml; paleta de culori: https://flatuicolors.com/ */
+.navbar {
+    background-color: #dfe6e9 !important;
+    border: none !important;
+    box-shadow: 0 3px 12px #636e72 !important;
+}
+
+a.nav-link {
+    color: #2c2c2c !important;
+}
+
+a.nav-link:hover {
+    color: #00b894 !important;
+}
+
+.logoutbtn {
+    color: #2c2c2c !important;
+}
+
+.logoutbtn:hover {
+    color: #00b894 !important;
+}
+
+/* EXERCIȚIUL 4 – Summernote: se ascunde săgeata adăugată de Bootstrap, ca să nu apară dublată în meniurile editorului */
+.note-editor .dropdown-toggle::after {
+    display: none;
+}
+
+/* EXERCIȚIUL 6: fonturile din platformă (Google Fonts, importate pe prima linie) */
+.font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.font-roboto {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* EXERCIȚIUL 7: logo-ul aplicației */
+.font-logo {
+    font-family: 'Permanent Marker', cursive;
+}
+
+.font-logo:hover {
+    color: #00b894 !important;
+}
+
+/* EXERCIȚIUL 8: footer-ul rămâne fix în partea de jos a paginii */
+/* !important: regula .footer din _Layout.cshtml.css (generată de șablon) */
+/* setează position: absolute și are prioritate față de o clasă din site.css */
+.footer-position {
+    position: fixed !important;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 3px 12px #636e72;
+}
+
+/* EXERCIȚIUL 10: se afișează doar primele rânduri din descriere (line-clamp) */
+.truncate {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+}

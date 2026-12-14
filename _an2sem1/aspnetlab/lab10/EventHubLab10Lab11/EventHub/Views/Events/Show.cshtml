@@ -1,0 +1,163 @@
+@model EventHub.Models.Event
+
+@{
+    ViewBag.Title = "Afișare eveniment";
+}
+
+@* mesajul trimis prin TempData (de exemplu, de ReviewsController); clasa alertei vine din Controller: alert-success sau alert-danger *@
+@if (ViewBag.Message != null)
+{
+    <h2 class="alert @ViewBag.Alert p-3 rounded-3 text-center mb-5">@ViewBag.Message</h2>
+}
+
+<div class="card">
+
+    @* parțialul primește chiar Modelul paginii *@
+    <partial name="_EventInfo" model="Model" />
+
+    <hr />
+
+    @* butoanele sunt vizibile pentru Admin (orice eveniment)
+       și pentru organizatorul care a publicat evenimentul *@
+    @if ((ViewBag.AfisareButoane == true && Model.UserId == ViewBag.UserCurent)
+        || ViewBag.EsteAdmin == true)
+    {
+        <div class="d-flex flex-row justify-content-between p-3">
+
+            <a class="btn btn-success" asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id">Editează evenimentul</a>
+
+            @* ștergerea: formular POST scris cu Tag Helpers – tokenul antiforgery se adaugă automat *@
+            <form method="post" asp-controller="Events" asp-action="Delete" asp-route-id="@Model.Id">
+
+                <button class="btn btn-danger" type="submit">Șterge evenimentul</button>
+
+            </form>
+
+        </div>
+    }
+
+    @* EXERCIȚIUL 1: adăugarea evenimentului într-o agendă a utilizatorului curent *@
+    <form method="post" asp-controller="Events" asp-action="AddToAgenda">
+        <input type="hidden" name="EventId" value="@Model.Id" />
+        <div class="d-flex flex-row justify-content-center p-3 border-1 border-top">
+            <div>
+                <select name="AgendaId" class="form-control">
+                    <option value="" selected>Adaugă acest eveniment într-o agendă</option>
+                    @foreach (Agenda agenda in ViewBag.UserAgendas)
+                    {
+                        <option value="@agenda.Id">@agenda.Name</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <input type="submit" class="btn btn-success" value="+" />
+            </div>
+        </div>
+    </form>
+
+</div>
+
+<br />
+<br />
+
+@* Afișarea recenziilor, împreună cu butoanele de editare și ștergere *@
+
+@foreach (var rev in Model.Reviews)
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2"></div>
+
+            <div class="col-md-8">
+
+                <div>
+
+                    <p>@rev.Content</p>
+                    <small>@rev.Date</small>
+                    @* autorul recenziei (încărcat cu ThenInclude în Controller) *@
+                    <strong><i class="bi bi-person"> @rev.User?.UserName</i></strong>
+
+                </div>
+                <br>
+
+                @* butoanele sunt vizibile pentru autorul recenziei și pentru Admin *@
+                @if (rev.UserId == ViewBag.UserCurent || ViewBag.EsteAdmin == true)
+                {
+                    <div class="d-flex gap-2">
+
+                        <div>
+
+                            <a class="btn btn-outline-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@rev.Id"><i class="bi bi-pencil-square"></i> Editează</a>
+
+                        </div>
+
+                        <div>
+
+                            <form method="post" asp-controller="Reviews" asp-action="Delete" asp-route-id="@rev.Id">
+
+                                <button class="btn btn-outline-danger" type="submit"><i class="bi bi-trash"></i> Șterge</button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+                }
+
+                <br />
+
+            </div>
+
+            <div class="col-md-2"></div>
+
+        </div>
+
+    </div>
+}
+
+
+@* Formularul pentru adăugarea unei recenzii trimite POST către EventsController, acțiunea Show.
+   Dacă recenzia nu trece de validare, acțiunea Show (POST) afișează din nou această pagină *@
+
+<div class="container">
+
+    <div class="row">
+
+        <div class="col-md-2"></div>
+
+        <div class="col-md-8">
+
+            <div class="card">
+
+                <form method="post" asp-controller="Events" asp-action="Show">
+
+                    <div class="card-body">
+
+                        @* câmp ascuns: id-ul evenimentului se trimite odată cu recenzia (rev.EventId) *@
+                        <input type="hidden" name="EventId" value="@Model.Id" />
+
+                        <label>Conținutul recenziei</label>
+                        <br />
+
+                        <textarea class="form-control" name="Content"></textarea>
+
+                        @* modelul View-ului este Event, care nu are proprietatea Content;
+                           mesajul de validare al recenziei se preia după numele câmpului *@
+                        @Html.ValidationMessage("Content", null, new { @class = "text-danger" })
+                        <br /><br />
+
+                        <button class="btn btn-success" type="submit">Adaugă recenzia</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-2"></div>
+
+    </div>
+
+</div>

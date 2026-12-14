@@ -1,0 +1,74 @@
+@{
+    ViewBag.Title = "Evenimente";
+}
+
+<h2 class="text-center">Afișare evenimente</h2>
+<br />
+
+@* mesajul trimis prin TempData; clasa alertei vine din Controller: alert-success sau alert-danger *@
+@if (ViewBag.Message != null)
+{
+    <h2 class="alert @(ViewBag.Alert ?? "alert-success") p-3 rounded-3 text-center mb-5">@ViewBag.Message</h2>
+}
+
+<br />
+
+@* EXERCIȚIUL 5 – motorul de căutare: textul căutat se trimite prin GET, în parametrul search *@
+<form method="get" asp-controller="Events" asp-action="Index">
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" name="search"
+               placeholder="Căutați după titlu, descriere sau recenzii"
+               value="@ViewBag.SearchString">
+        <button class="btn btn-outline-success" type="submit">Caută</button>
+    </div>
+</form>
+
+@if (ViewBag.SearchString != "" && ViewBag.Events.Count == 0)
+{
+    <p class="text-center">Niciun eveniment nu conține textul căutat.</p>
+}
+
+@* Informațiile evenimentului se afișează cu Partial View-ul _EventInfo (VEZI Curs 8 – Partial View);
+   în foreach se declară tipul (Event), pentru a trimite ev ca Model parțialului *@
+@foreach (EventHub.Models.Event ev in ViewBag.Events)
+{
+    <div class="card">
+
+        <partial name="_EventInfo" model="ev" />
+
+        @* butonul rămâne în Index, deoarece nu apare și în View-ul Show *@
+        <a class="btn btn-success" asp-controller="Events" asp-action="Show" asp-route-id="@ev.Id">Afișare eveniment</a>
+
+    </div>
+
+    <br />
+    <br />
+}
+
+@* EXERCIȚIUL 3: afișarea paginată a evenimentelor *@
+
+<div>
+    <nav aria-label="Page navigation example">
+        <ul class="pagination">
+            <li class="page-item">
+                <a class="page-link" href="@ViewBag.PaginationBaseUrl=1" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+
+            @for (int i = 1; i <= ViewBag.lastPage; i++)
+            {
+                @* pagina curentă este evidențiată cu clasa active *@
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="@ViewBag.PaginationBaseUrl=@i">@(i)</a>
+                </li>
+            }
+
+            <li class="page-item">
+                <a class="page-link" href="@ViewBag.PaginationBaseUrl=@(ViewBag.lastPage)" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>

@@ -1,0 +1,21 @@
+@model EventHub.Models.Agenda
+
+@{
+    ViewBag.Title = "Adăugare agendă";
+}
+
+<br />
+
+<h2 class="mb-5 text-center">Adăugare agendă</h2>
+
+<form asp-controller="Agendas" asp-action="New" method="post">
+
+    <label asp-for="Name" class="form-label">Denumirea agendei</label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+    <br />
+    <br />
+
+    <button type="submit" class="btn btn-success">Adaugă agenda</button>
+
+</form>
